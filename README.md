@@ -1,41 +1,76 @@
 # DDS (Dynamic Display System) - Downloads Oficiais
 
-Bem-vindo ao repositório de distribuição oficial do ecossistema **DDS (Dynamic Display System)**. Aqui você encontra os instaladores e pacotes de distribuição para as soluções do projeto.
+Bem-vindo ao repositório de distribuição oficial do ecossistema **DDS (Dynamic Display System)**, plataforma de sinalização digital com foco industrial: indicadores, filas, mensagens e alertas Andon.
 
-Todos os arquivos compilados e instaladores estão disponíveis para download na aba **[Releases](../../releases)** deste repositório.
+Todos os instaladores estão na aba **[Releases](../../releases)** deste repositório.
 
----
-
-## 📦 1. DDS Server (Solução Central - v1.3.6)
-*Arquivo: `DDS_Setup_v1.3.6.exe` (ou `DDS_Setup.exe`)*
-
-O **DDS Server** é o núcleo do sistema, projetado para execução no servidor local ou computador principal da rede corporativa/industrial. Ele integra:
-
-*   **Backend & API de Alta Performance:** API REST FastAPI compilada em binário seguro nativo (Cython), banco de dados local SQLite com migrações automáticas e WebSockets de baixa latência.
-*   **Web Admin (`client-admin`):** Painel de controle responsivo para gestão de dispositivos, grupos, playlists, ciclos, agendamentos, modelos especiais e envio de dados em tempo real.
-*   **Web Display (`client-display`):** Player inteligente SDUI (Server-Driven UI) com suporte a reprodução contínua, transição de slides, cache local IndexedDB e áudio neural.
-*   **Motor Neural TTS (Edge-TTS):** Síntese de voz com qualidade humana em português com cache em disco para chamadas e alertas instantâneos.
-
-**Ideal para:** Servidor central que orquestra toda a operação de Digital Signage, painéis industriais Andon e dashboards de produtividade.
+| Produto | Versão | Arquivo |
+|---|---|---|
+| DDS Server (DDS Core) | **1.5.1** | `DDS_Setup_1.5.1.exe` |
+| DDS Client Instance Manager | 1.4.5 | `DDSClientManagerSetup_v1.4.5.exe` |
+| DDS Android (player) | 1.0.0 | `dds_app.apk` |
 
 ---
 
-## 🖥️ 2. DDS Client Manager (Gestor Remoto Desktop)
-*Arquivo: `DDS_Client_Manager_Setup.exe`*
+## 📦 1. DDS Server (DDS Core - v1.5.1)
+*Arquivo: `DDS_Setup_1.5.1.exe`*
 
-Ferramenta desktop nativa para operadores e administradores de TI:
-*   Carregamento rápido e pareamento de URLs de displays.
-*   Gerenciamento de licenças e utilitários de rede.
-*   Interface Windows simplificada.
+O **DDS Server** é o núcleo do sistema, instalado no servidor local ou no computador principal da rede. Ele instala três serviços do Windows:
+
+*   **Backend & API:** API REST FastAPI compilada em binário nativo (Cython), banco local SQLite com migrações automáticas e WebSocket de baixa latência.
+*   **Web Admin:** painel para gerenciar telas, grupos, conteúdos, sequências, mensagens, alertas, conexões de dados e licença.
+*   **Web Display:** player Server-Driven UI que roda no navegador da TV, com cache local e voz neural para chamadas e alertas.
+
+**Ideal para:** servidor central de Digital Signage, painéis Andon e dashboards de produção (referência: 50+ telas por servidor em rede local).
 
 ---
 
-## 📥 Como Instalar e Atualizar
+## 🖥️ 2. DDS Client Instance Manager (v1.4.5)
+*Arquivo: `DDSClientManagerSetup_v1.4.5.exe`*
 
-1. Acesse a aba **[Releases](../../releases)** no GitHub.
-2. Localize a versão mais recente (**`v1.3.6`**).
-3. Na seção **Assets**, baixe o instalador `DDS_Setup_v1.3.6.exe` (ou `DDS_Setup.exe`).
-4. Execute o instalador como Administrador e siga os passos na tela.
-5. Acesse o painel de gerenciamento via navegador em `http://localhost:3000` (ou IP da máquina na rede).
+Aplicativo Windows para os computadores ligados às TVs:
+*   Abre o Display em tela cheia, uma instância por monitor (multi-monitor e video wall).
+*   Funciona sem ninguém por perto: reinicia sozinho as instâncias que caírem.
+*   Controle remoto pelo celular e controle de TVs LG e Samsung.
 
-> **Nota:** Se o Windows SmartScreen exibir aviso de "aplicativo não reconhecido", clique em **"Mais informações"** e depois em **"Executar assim mesmo"**.
+---
+
+## 📱 3. DDS Android (v1.0.0)
+*Arquivo: `dds_app.apk`*
+
+Player para TVs e TV boxes Android (Android 5.0 ou superior): tela cheia, sempre ligada e iniciando junto com o aparelho. Instale o APK, informe o endereço do servidor e pareie a tela pelo painel Admin.
+
+Link direto: `https://github.com/alissonramos22/DDS-Releases/releases/download/main/dds_app.apk`
+
+---
+
+## 📥 Como Instalar
+
+1. Acesse a aba **[Releases](../../releases)** e baixe `DDS_Setup_1.5.1.exe`.
+2. Execute o instalador como Administrador.
+3. Na página **Administrador**, crie o usuário e a senha do painel (mínimo 8 caracteres). **Não existe senha padrão:** guarde esses dados.
+4. Abra o painel Admin no navegador: `http://localhost:5174` (ou `http://IP-DO-SERVIDOR:5174` em outro computador).
+5. Em **Telas**, clique em **"+ Adicionar tela"** e siga as instruções para parear cada TV.
+
+Portas padrão da instalação:
+
+| Serviço | Porta |
+|---|---|
+| Admin | 5174 |
+| Display (TVs) | 5173 |
+| Backend / API | 8000 |
+
+> **Nota:** se o Windows SmartScreen exibir o aviso de "aplicativo não reconhecido", clique em **"Mais informações"** e depois em **"Executar assim mesmo"**.
+
+---
+
+## 🔄 Como Atualizar
+
+Execute o instalador novo sobre a instalação existente. Dados, portas, usuários e telas pareadas são mantidos.
+
+> ⚠️ **Atualizando de uma versão anterior à 1.5.0?**
+> * **Licença:** as licenças emitidas antes da 1.5.0 deixam de valer. Peça uma licença nova **antes** de atualizar; sem ela, o servidor entra no plano FREE e, acima do limite de telas, as atualizações de dados pausam.
+> * **Login:** os usuários do Admin precisam entrar de novo uma vez. Tokens de API e telas pareadas não mudam.
+> * **Senha:** a atualização não troca senhas. Se você ainda usa `admin123`, troque a senha.
+
+Esqueceu a senha do administrador? Abra um prompt como Administrador na pasta `bin` da instalação e rode `dds.exe create-admin --username <usuário>`.
