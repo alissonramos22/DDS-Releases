@@ -8,7 +8,7 @@ Todos os instaladores estão na aba **[Releases](../../releases)** deste reposit
 |---|---|---|
 | DDS Server (DDS Core) | **1.5.1** | `DDS_Setup_1.5.1.exe` |
 | DDS Client Instance Manager | 1.4.5 | `DDSClientManagerSetup_v1.4.5.exe` |
-| DDS Android (player) | 1.0.0 | `dds_app.apk` |
+| DDS Android (player) | **1.0.1** | `dds_app.apk` |
 
 ---
 
@@ -35,12 +35,16 @@ Aplicativo Windows para os computadores ligados às TVs:
 
 ---
 
-## 📱 3. DDS Android (v1.0.0)
+## 📱 3. DDS Android (v1.0.1)
 *Arquivo: `dds_app.apk`*
 
 Player para TVs e TV boxes Android (Android 5.0 ou superior): tela cheia, sempre ligada e iniciando junto com o aparelho. Instale o APK, informe o endereço do servidor e pareie a tela pelo painel Admin.
 
 Link direto: `https://github.com/alissonramos22/DDS-Releases/releases/download/main/dds_app.apk`
+
+> ⚠️ **Atualizando da 1.0.0 para a 1.0.1:** o app passou a ter assinatura própria do DDS, então o Android não instala por cima. Em cada TV, **desinstale** o DDS Display e instale o `dds_app.apk` novo (só desta vez). Informe de novo o endereço do servidor; a TV mostra um código de pareamento novo. Com o código na tela, abra no Admin o menu `⋯` da tela antiga (offline) > **Reparear** e escolha o código: ela volta com o mesmo nome, grupo e conteúdo. Não use "+ Adicionar tela".
+>
+> A 1.0.1 também corrige o player que não abria sem o servidor no ar depois de fechado e aberto de novo.
 
 ---
 
